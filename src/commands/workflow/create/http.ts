@@ -10,7 +10,7 @@ import { createWorkflow } from '../../../lib/workflow'
 
 const debug = debugFn(`workflow:create:http`)
 
-type HttpMethod = `POST`
+type HttpMethod = `post`
 type HttpWorkflow = NewWorkflow & { config: { trigger: { on_http: HttpMethod }}}
 
 const mapTap = (method: string): HttpMethod => `${method}` as HttpMethod
@@ -27,8 +27,8 @@ export class HttpWorkflowCommand extends CreateCommand {
     trigger: enumFlag({
       required: true,
       multiple: false,
-      default: `POST`,
-      options: [`POST`,],
+      default: `post`,
+      options: [`post`,],
       description: `HTTP method to trigger this workflow`,
     }),
   }
